@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Join a game · Almost Angry</title>
+	<meta name="description" content="Open Almost Angry and join this game.">
+	<meta property="og:title" content="Join my Almost Angry game">
+	<meta property="og:description" content="Tap to open the game and join.">
+	<meta name="robots" content="noindex">
+	<style>
+		:root { color-scheme: dark; }
+		body {
+			margin: 0; min-height: 100vh; display: grid; place-items: center;
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+			background: linear-gradient(#232048, #4a2f63); color: #fff; text-align: center;
+		}
+		main { padding: 32px 24px; max-width: 420px; }
+		h1 { font-size: 2.4rem; margin: 0 0 8px; }
+		p { color: #d8d2e8; line-height: 1.5; }
+		.button {
+			display: inline-block; margin: 20px 0 8px; padding: 14px 28px; border-radius: 14px;
+			background: #f2bf4d; color: #2a1d3a; font-weight: 700; font-size: 1.1rem; text-decoration: none;
+			box-shadow: 0 4px 0 #b8892a;
+		}
+		.button[hidden] { display: none; }
+		.small { font-size: 0.9rem; opacity: 0.8; }
+		code { background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Almost Angry</h1>
+		<p id="status">Opening the game…</p>
+		<a id="open" class="button" href="#" hidden>Open the game</a>
+		<p id="manual" class="small" hidden>
+			If nothing happens, open Almost Angry, choose Multiplayer › Join
+			and paste this game ID: <code id="game-id"></code>
+		</p>
+		<p class="small">Don't have Almost Angry yet? It's coming soon.</p>
+	</main>
+	<script>
+		// The game's join link: almostangry://join/<game id> (DeepLinkService.gd).
+		var id = new URLSearchParams(window.location.search).get("id") || "";
+		var status = document.getElementById("status");
+		if (/^[A-Za-z0-9_-]{1,64}$/.test(id)) {
+			var link = "almostangry://join/" + encodeURIComponent(id);
+			var open = document.getElementById("open");
+			open.href = link;
+			open.hidden = false;
+			document.getElementById("game-id").textContent = id;
+			document.getElementById("manual").hidden = false;
+			status.textContent = "Opening the game… If your browser asks, choose to open Almost Angry.";
+			window.location.href = link;
+		} else {
+			status.textContent = "This link has no game in it. Ask your friend to copy the link again.";
+		}
+	</script>
+</body>
+</html>
